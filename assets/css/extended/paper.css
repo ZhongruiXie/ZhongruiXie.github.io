@@ -1,0 +1,168 @@
+/* Minimalist academic paper showcase styles (light/dark adaptive via PaperMod vars) */
+
+.paper-card {
+  border: 1px solid var(--border);
+  border-left: 4px solid #73262f;
+  background: var(--entry);
+  border-radius: 6px;
+  padding: 1.25rem 1.4rem;
+  margin: 1rem 0 1.6rem 0;
+}
+
+.paper-venue {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #73262f;
+  margin-bottom: 0.45rem;
+}
+
+.dark .paper-venue {
+  color: #e07a84;
+}
+
+.dark .paper-card {
+  border-left-color: #e07a84;
+}
+
+.paper-en-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--primary);
+  margin: 0 0 0.65rem 0;
+}
+
+.paper-authors {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--secondary);
+  margin: 0 0 0.5rem 0;
+}
+
+.paper-authors strong {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.paper-affil {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--secondary);
+  margin: 0 0 0.9rem 0;
+}
+
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+}
+
+.paper-btn {
+  display: inline-block;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.3rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  color: var(--primary) !important;
+  background: var(--theme);
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.paper-btn:hover {
+  border-color: #73262f;
+  background: var(--code-bg);
+}
+
+.paper-btn-primary {
+  border-color: #73262f;
+  color: #73262f !important;
+}
+
+.dark .paper-btn-primary {
+  border-color: #e07a84;
+  color: #e07a84 !important;
+}
+
+.paper-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.4rem 0 1.8rem 0;
+}
+
+@media (max-width: 720px) {
+  .paper-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.paper-metric-item {
+  border-top: 2px solid var(--border);
+  padding: 0.75rem 0.4rem 0.3rem 0.4rem;
+}
+
+.paper-metric-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.25;
+}
+
+.paper-metric-label {
+  font-size: 0.8rem;
+  color: var(--secondary);
+  margin-top: 0.25rem;
+  line-height: 1.4;
+}
+
+.paper-figure {
+  margin: 1.5rem 0 1.8rem 0;
+  text-align: center;
+}
+
+.paper-figure img {
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  padding: 4px;
+}
+
+.paper-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--secondary);
+  text-align: left;
+}
+
+.paper-cite details {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  background: var(--entry);
+  margin: 1rem 0;
+}
+
+.paper-cite summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.paper-ai-note {
+  margin-top: 2.2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--secondary);
+}

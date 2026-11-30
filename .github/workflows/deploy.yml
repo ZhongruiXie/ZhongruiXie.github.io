@@ -4,10 +4,10 @@ name: Build
 on:
   push:
     branches:
-      - master  # 你开发的时候在 master 分支上
+      - main  # 推送到 main 分支时自动触发构建与部署
 
 permissions:
-  contents: write  # 允许push
+  contents: write  # 允许推送到 gh-pages 分支
 
 jobs:
   build-and-deploy:
@@ -16,6 +16,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
 
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
@@ -31,5 +34,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./public
-          publish_branch: gh-pages    # 注意！部署回 master 分支（小心覆盖）
-          force_orphan: true        # 保证干净部署，不留历史
+          publish_branch: gh-pages    # 自动部署到 gh-pages 分支
+          force_orphan: true          # 保证干净部署，不留冗余历史
